@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 import { PreviewFeatureGrid } from "./preview-feature-grid"
 import { PreviewFooter } from "./preview-footer"
 import { PreviewForm } from "./preview-form"
@@ -11,9 +11,14 @@ import { PreviewStatus } from "./preview-status"
 import { PreviewTestimonial } from "./preview-testimonial"
 import { PreviewTypography } from "./preview-typography"
 
+export const metadata = {
+  title: "Design Preview",
+  robots: { index: false, follow: false },
+}
+
 export default function DesignPreviewPage() {
-  if (process.env.NODE_ENV === "production") {
-    return redirect("/")
+  if (process.env.NODE_ENV !== "development") {
+    notFound()
   }
 
   return (

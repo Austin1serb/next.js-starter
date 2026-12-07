@@ -26,12 +26,14 @@ const Home: React.FC = () => {
       <p className="text-foreground/80 mt-6 max-w-2xl text-base sm:text-lg">
         {homeContent.description}
       </p>
-      <Link
-        href={homeContent.cta.href}
-        className="text-primary hover:text-primary/90 transition-colors"
-      >
-        {homeContent.cta.label}
-      </Link>
+      {process.env.NODE_ENV === "development" && (
+        <Link
+          href={homeContent.cta.href}
+          className="text-primary hover:text-primary/90 transition-colors"
+        >
+          {homeContent.cta.label}
+        </Link>
+      )}
     </main>
   )
 }

@@ -3,6 +3,7 @@ import { Inter_Tight } from "next/font/google"
 import "./globals.css"
 import { siteGraph } from "@/config/schemas"
 import { DOMAIN_URL, SITE_CONFIG, SITE_NAP } from "@/config/site-config"
+import { Locator } from "@/dev/locator"
 import { MotionWrapper } from "@/lib/motion-wrapper"
 import { PreloadResources } from "./preload-resources"
 
@@ -45,6 +46,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             }}
           />
           <PreloadResources />
+          {process.env.NODE_ENV === "development" && <Locator />}
+
           {children}
         </body>
       </MotionWrapper>

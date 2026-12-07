@@ -8,10 +8,15 @@ test.describe("Page load tests", () => {
 
       expect(response?.status()).toBe(200)
 
-      await page.waitForLoadState("networkidle")
-
       await expect(page.locator("body")).toBeVisible()
       await expect(page.locator("main, [role='main'], article, h1").first()).toBeVisible()
     })
   }
+
+  test("contact form renders after the prerendered shell", async ({ page }) => {
+    await page.goto("/contact", { waitUntil: "domcontentloaded" })
+    await expect(page.getByRole("heading", { name: "Contact", exact: true })).toBeVisible()
+    await expect(page.getByRole("form", { name: "Contact form" })).toBeVisible()
+    await expect(page.getByRole("textbox", { name: "Email" })).toBeVisible()
+  })
 })

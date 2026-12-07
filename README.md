@@ -15,6 +15,10 @@ Small [project wiki](wiki/AGENTS.md) included. Replace its [overview](wiki/pages
 - Playwright for testing
 - Biome for linting, formatting, import organization, and utility class sorting
 
+## Rendering and Caching
+
+`next.config.ts` enables Cache Components (including Partial Prerendering) and Partial Prefetching. Static marketing pages and the sitemap are prerendered automatically. Use `"use cache"` with `cacheLife` for reusable server data when adding data fetching. Keep request-time reads inside Suspense boundaries; the contact form uses `connection()` to read its runtime Turnstile configuration while the surrounding page is prerendered.
+
 ## Code Quality
 
 - `npm run lint` checks lint rules, formatting, and imports.
