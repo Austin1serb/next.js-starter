@@ -5,3 +5,9 @@ npm run lint || exit 1
 npm run typecheck || exit 1
 
 npm run format || exit 1
+
+# Generate the sprite before hashing source assets, then stage the generated files.
+npm run build:icons || exit 1
+git add -- public/icons.svg || exit 1
+npm run sitemap:update || exit 1
+git add -- src/app/_sitemap/state.json || exit 1

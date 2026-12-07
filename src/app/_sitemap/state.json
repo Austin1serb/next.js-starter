@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "pages": {
+    "/": {
+      "hash": "cc4b35e13c592dbe937c6e8cb3880eb1fce3d9565e927c96ed64d95a0570744c",
+      "lastModified": "2026-12-07T05:23:20.423Z"
+    },
+    "/about": {
+      "hash": "1261c23464ce31984b84d962fb8b8a2c1a6c18965773413b5d525a8dd0267442",
+      "lastModified": "2026-12-07T05:23:20.423Z"
+    },
+    "/contact": {
+      "hash": "5d1fec0fd879f12003245b341b1df5416fb9c98cc270d46ef22ab21762d7e60f",
+      "lastModified": "2026-12-07T05:23:20.423Z"
+    },
+    "/services": {
+      "hash": "a07086b38ba90ce08cfc8936793dc4ad5dcf3a8acb3c6c12096a25dff7aaf51c",
+      "lastModified": "2026-12-07T05:23:20.423Z"
+    }
+  }
+}

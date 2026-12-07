@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "prebuild": "zero-icons",
+    "prebuild": "npm run build:icons && npm run sitemap:check",
     "build": "next build",
+    "build:icons": "zero-icons",
     "clean": "rm -rf .next node_modules",
     "dev": "rm -rf .next && next dev",
     "format": "biome format --write .",
@@ -14,9 +15,12 @@
     "lint": "biome format --write . && biome check .",
     "lint:fix": "biome check --write . --unsafe",
     "prepare": "husky",
+    "sitemap:check": "node --conditions=react-server --import tsx src/app/_sitemap/generate.ts --check",
+    "sitemap:update": "node --conditions=react-server --import tsx src/app/_sitemap/generate.ts",
     "start": "next start",
     "test": "playwright test",
     "test:install": "playwright install --with-deps",
+    "test:sitemap": "node --conditions=react-server --import tsx --test src/app/_sitemap/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -32,6 +36,7 @@
     "nodemailer": "^10.6.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
@@ -48,6 +53,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "husky": "^9.1.7",
     "schema-dts": "^2.1.0",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }

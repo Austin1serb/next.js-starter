@@ -33,7 +33,7 @@ Install the `biomejs.biome` VS Code extension for the workspace's format and fix
 
 Biome's file-size limit is 2 MiB so it can resolve Playwright's type declarations, which exceed the default 1 MiB limit. `noUnresolvedImports` remains enabled.
 
-Placeholder links in the design preview skip destination validation. Templated email HTML is excluded because its encoded inline CSS cannot be parsed by Biome. Application accessibility checks remain enabled. Class sorting has a separate fix command; `cn` and `twMerge` are excluded because argument order can affect merged styles.
+Templated email HTML is excluded because its encoded inline CSS cannot be parsed by Biome. Application accessibility checks remain enabled. Class sorting has a separate fix command; `cn` and `twMerge` are excluded because argument order can affect merged styles.
 
 Biome currently leaves Markdown, MDX, and YAML unformatted. Its utility class sorter does not fully reproduce the Tailwind Prettier plugin; see [Biome's class sorting limitations](https://biomejs.dev/linter/rules/use-sorted-classes/javascript/).
 
@@ -41,7 +41,9 @@ Biome currently leaves Markdown, MDX, and YAML unformatted. Its utility class so
 
 Edit the small palette and fluid type scale in `src/app/globals.css`. Colors use roles: `background` for the page, `surface` for cards and panels, `muted` for subdued areas, and `inverse` for dark sections. Pair a surface with its `-foreground` color, such as `bg-surface text-surface-foreground`.
 
-`primary` and `secondary` are the main and supporting brand colors; `accent` adds emphasis. `success`, `warning`, and `danger` communicate status. Use `border` for dividers and `ring` for keyboard focus. Derive soft fills and states with utilities like `bg-primary/10`, `border-primary/20`, and `hover:bg-primary/90`. Tailwind supplies spacing, radius, and shadows.
+`primary` and `secondary` are the main and supporting brand colors; `accent` adds emphasis. `success`, `warning`, and `danger` communicate status. Use `border` for dividers and visible focus outlines for keyboard navigation. Derive soft fills and states with utilities like `bg-primary/10`, `border-primary/20`, and `hover:bg-primary/90`. Tailwind supplies spacing, radius, and shadows.
+
+The development-only [design system](wiki/pages/design-system.md) at `/design-preview` demonstrates palette, type scale, shared controls, and section composition.
 
 These are project conventions based on [semantic color pairs](https://ui.shadcn.com/docs/theming) and [Tailwind theme variables](https://tailwindcss.com/docs/theme), not a universal token dictionary.
 
@@ -72,11 +74,23 @@ The commented pair in `.env.example` is Cloudflare's public test configuration. 
 
 Cookie serialization bounds individual touches and the recent history by their encoded size. Oversized text is shortened and older history entries are dropped; the total visit count is retained.
 
+## Sitemap
+
+The static sitemap uses the published paths in `src/app/_sitemap/paths.ts` and committed content fingerprints in `state.json` to track real modification dates. Unchanged content preserves its previous date; changed or new route families receive a fresh date. Initial URLs with unknown dates omit `lastModified`.
+
+- `npm run sitemap:update` refreshes the state. The pre-commit hook regenerates the icon sprite, updates the state, and stages both files.
+- `npm run sitemap:check` verifies state without writing. The production prebuild runs this after generating the icon sprite.
+- `npm run test:sitemap` tests route coverage, fingerprinting, and date preservation.
+
+For new routes, register the URL and its source family in `dependencies.ts`. The commented catalog example in `paths.ts` and `dependencies.ts` shows how to share generated routes with `generateStaticParams`. Include the route templates, shared dependencies, and content dataset. Add any known editorial dates to `initialDates` for initial baselines.
+
+Run `npm run build:icons && npm run sitemap:update` before a local production build after changing tracked sources. Commit the updated state alongside the corresponding source files. The generator hashes the working tree, so avoid partial commits that omit tracked changes.
+
 ## Starting a New Site
 
-Update `DOMAIN_URL`, business details, and `SITE_IMAGES` in `src/config/site-config.ts`. The starter uses the existing logo as its default sharing image. Add routes to `SITE_SLUGS` only after creating their pages; the sitemap and route tests both use that list. Replace the wiki overview and sample page content for the new project.
+Update `DOMAIN_URL`, business details, and `SITE_IMAGES` in `src/config/site-config.ts`. The starter uses the existing logo as its default sharing image. Add routes to `SITE_SLUGS` only after creating their pages, and register their source families in `src/app/_sitemap/dependencies.ts`. Replace the wiki overview and sample page content for the new project.
 
-Edit `src/app/cms/home.ts` to change the homepage heading, description, and link labels/destinations. Its layout stays in `src/app/(main)/page.tsx`; shared branding and metadata defaults stay in `src/config/site-config.ts`. Only the homepage has a content file for now. Design previews keep their sample content alongside their components.
+Edit `src/app/cms/home.ts` to change the homepage heading, description, and link labels/destinations. Its layout stays in `src/app/(main)/page.tsx`; shared branding and metadata defaults stay in `src/config/site-config.ts`. Only the homepage has a content file for now.
 
 ## Project Layout
 

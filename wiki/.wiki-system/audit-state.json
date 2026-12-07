@@ -1,4 +1,11 @@
 {
   "version": 1,
-  "pages": {}
+  "pages": {
+    "pages/design-system.md": {
+      "fingerprint": "sha256:836af4f12ba6f874e3d646d8d99c9b95a40a8b9843fe142f135dc83542562889"
+    },
+    "pages/sitemap-dates.md": {
+      "fingerprint": "sha256:57b8e3dd236a2fcd2cc7d99c186cd733b150454271f4910edff966c290a277fa"
+    }
+  }
 }

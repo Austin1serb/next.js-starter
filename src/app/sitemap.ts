@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next"
-import { ALL_PAGES, DOMAIN_URL } from "@/config/site-config"
+import { DOMAIN_URL } from "@/config/site-config"
+import { getSitemapPaths } from "./_sitemap/paths"
+import lastmodState from "./_sitemap/state.json" with { type: "json" }
 
-const IGNORE_ROUTES = ["/terms-of-service", "/privacy-policy"]
+const pageDates: Readonly<Record<string, { hash: string; lastModified?: string }>> =
+  lastmodState.pages
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const internalRoutes = ALL_PAGES.filter(
-    (url) => !url.startsWith("http") && !url.includes("#") && !IGNORE_ROUTES.includes(url)
-  )
-
-  return internalRoutes.map((url) => ({
-    url: new URL(url, DOMAIN_URL).toString(),
-    priority: url === "/" ? 1 : 0.8,
-    changeFrequency: url === "/" ? "daily" : "weekly",
+  return getSitemapPaths().map((path) => ({
+    url: new URL(path, DOMAIN_URL).toString(),
+    lastModified: pageDates[path]?.lastModified,
+    // Optional: include preferred page images using absolute URLs.
+    // images: getPageImages(path).map((src) => new URL(src, DOMAIN_URL).toString()),
   }))
 }

@@ -234,7 +234,12 @@
       }
     },
     {
-      "includes": ["scripts/**", "e2e/**", "**/*.config.{ts,js,mjs}"],
+      "includes": [
+        "scripts/**",
+        "src/app/_sitemap/{generate,fingerprint,dependencies,*.test}.ts",
+        "e2e/**",
+        "**/*.config.{ts,js,mjs}"
+      ],
       "linter": {
         "rules": {
           "suspicious": {
@@ -280,16 +285,6 @@
                 "allow": ["warn", "error"]
               }
             }
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/app/design-preview/**"],
-      "linter": {
-        "rules": {
-          "a11y": {
-            "useValidAnchor": "off"
           }
         }
       }
